@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя Кулинарная Книга</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="header-top">
+            <h1 id="headerTitle" class="clickable">📖 Моя Книга Рецептов</h1>
+            <div class="header-buttons">
+                <button id="exportBtn" class="btn-header-secondary" title="Экспорт данных">📤</button>
+                <button id="importBtn" class="btn-header-secondary" title="Импорт данных">📥</button>
+                <button id="productsDbBtn" class="btn-header-secondary" title="Справочник продуктов">📊 Продукты</button>
+                <button id="addRecipeBtn" class="btn-add-recipe">+ Новый рецепт</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ГЛАВНАЯ СТРАНИЦА -->
+    <main id="mainPage">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="🔍 Найти рецепт или ингредиент...">
+        </div>
+        
+        <div class="filters-section">
+            <div id="categoryFilters" class="category-filters">
+                <!-- Заполняется динамически -->
+            </div>
+        </div>
+        
+        <section id="recipeGrid" class="recipe-grid">
+            <!-- Заполняется динамически -->
+        </section>
+        
+        <div id="cartBar" class="cart-bar" style="display:none;">
+            <span>🛒 В корзине: <strong id="cartCount">0</strong> рецептов</span>
+            <button id="openCartBtn">Посмотреть</button>
+        </div>
+    </main>
+
+    <!-- СТРАНИЦА РЕЦЕПТА -->
+    <main id="recipePage" style="display:none;">
+        <div class="recipe-page-container">
+            <!-- Колонка 1: Фото, описание, калории, порции -->
+            <div class="rp-col rp-col-image">
+                <button id="backToMainBtn" class="btn-back">← Назад</button>
+                <div class="rp-image-wrapper">
+                    <img id="rpImage" src="" alt="">
+                </div>
+                <h2 id="rpName"></h2>
+                <p id="rpDesc" class="rp-desc"></p>
+                
+                <!-- Рейтинг -->
+                <div class="rp-rating" id="rpRating">
+                    <span class="rating-star" data-star="1">☆</span>
+                    <span class="rating-star" data-star="2">☆</span>
+                    <span class="rating-star" data-star="3">☆</span>
+                    <span class="rating-star" data-star="4">☆</span>
+                    <span class="rating-star" data-star="5">☆</span>
+                </div>
+                
+                <div class="rp-nutrition">
+                    <div class="rp-nut-item">
+                        <span class="rp-nut-value" id="rpCal"></span>
+                        <span class="rp-nut-label">ккал</span>
+                    </div>
+                    <div class="rp-nut-item">
+                        <span class="rp-nut-value" id="rpP"></span>
+                        <span class="rp-nut-label">Белки</span>
+                    </div>
+                    <div class="rp-nut-item">
+                        <span class="rp-nut-value" id="rpF"></span>
+                        <span class="rp-nut-label">Жиры</span>
+                    </div>
+                    <div class="rp-nut-item">
+                        <span class="rp-nut-value" id="rpC"></span>
+                        <span class="rp-nut-label">Углеводы</span>
+                    </div>
+                    <div class="rp-nut-item">
+                        <span class="rp-nut-value" id="rpCal100"></span>
+                        <span class="rp-nut-label">ккал/100г</span>
+                    </div>
+                </div>
+                
+                <div class="rp-portions">
+                    <label>Порций:</label>
+                    <button id="rpDecrease">−</button>
+                    <span id="rpPortionValue">1</span>
+                    <button id="rpIncrease">+</button>
+                    <button id="rpReset" class="btn-reset">Сброс</button>
+                </div>
+                
+                <div class="rp-actions">
+                    <button id="rpToggleCart" class="btn-cart-full"></button>
+                    <button id="rpEdit" class="btn-edit-full">✏️ Редактировать</button>
+                    <button id="rpDelete" class="btn-delete-full">🗑️ Удалить рецепт</button>
+                </div>
+            </div>
+            
+            <!-- Колонка 2: Ингредиенты -->
+            <div class="rp-col rp-col-ingredients">
+                <h3>🥕 Ингредиенты</h3>
+                <ul id="rpIngredients" class="rp-ingredients-list"></ul>
+            </div>
+            
+            <!-- Колонка 3: Приготовление -->
+            <div class="rp-col rp-col-steps">
+                <h3>📝 Приготовление</h3>
+                <ol id="rpSteps" class="rp-steps-list"></ol>
+            </div>
+        </div>
+    </main>
+
+    <!-- КОРЗИНА (панель) -->
+    <div id="shoppingCart" style="display: none;">
+        <div id="cartHeader">
+            <h2>🛒 Корзина покупок</h2>
+            <button id="closeCartBtn">✕</button>
+        </div>
+        <ul id="cartItems"></ul>
+        <button id="clearCartBtn">🗑️ Очистить корзину</button>
+        <button id="copyCartBtn">📋 Скопировать список</button>
+    </div>
+
+    <script src="js/recipes.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/editor.js"></script>
+</body>
+</html>
